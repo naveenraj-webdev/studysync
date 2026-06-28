@@ -1,17 +1,69 @@
+import{
+    FaHome,
+    FaTasks,
+    FaClock,
+    FaStickyNote,
+    FaCalendarAlt,
+    FaChartLine,
+    FaCog,
+    FaFire,
+} from "react-icons/fa";
+
+
+
+
 function Sidebar(){
     return(
         <div className="sidebar">
-            <h2>StudySync</h2>
+            <div className="logo">
+               <FaFire className="logo-icon"/>  
+               <h2>StudySync</h2>
+            </div>
             <ul>
-                <li>Dashboard</li>
-                <li>Tasks</li>
-                <li>Pomodoro</li>
-                <li>Notes</li>
-                <li>Calender</li>
-                <li>Habits</li>
-                <li>Progress</li>
-                <li>Settings</li>
+                <li className="active">
+                    <FaHome/>
+                    Dashboard
+                </li>
+                <li>
+                    <FaTasks/>
+                    Tasks
+                </li>
+                <li>
+                    <FaClock/>
+                    Pomodoro
+                </li>
+                <li>
+                    <FaStickyNote/>
+                    Notes
+                </li>
+                <li>
+                    <FaCalendarAlt/>
+                    Calender
+                </li>
+                <li>
+                    <FaTasks/>
+                    Habits
+                </li>
+                <li>
+                    <FaChartLine/>
+                    Progress
+                </li>
+                <li>
+                    <FaCog/>
+                    Settings
+                </li>
             </ul>
+
+            <div className="profile">
+                <div className="avatar">
+                    N
+                </div>
+
+                <div>
+                    <h4>Naveen Raj</h4>
+                    <p>Keep Learning</p>
+                </div>
+            </div>
         </div>
     );
 }
