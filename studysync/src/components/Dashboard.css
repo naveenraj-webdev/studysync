@@ -2,6 +2,7 @@
   flex: 1;
   background: white;
   padding: 40px;
+  min-height: 100vh;
 }
 
 .header h1{

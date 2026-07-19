@@ -6,6 +6,33 @@ import{
     FaBullseye,
 } from "react-icons/fa";
 
+const dashboardData = [
+    {
+        title:"Tasks",
+        value:"5",
+        subtitle:"Pending",
+        icon:<FaTasks/>
+    },
+    {
+        title:"Study Hours",
+        value:"4.5",
+        subtitle:"Today",
+        icon:<FaClock/>
+    },
+    {
+        title:"Progress",
+        value:"65%",
+        subtitle:"Completed",
+        icon:<FaChartLine/>
+    },
+    {
+        title:"Goal",
+        value:"6",
+        subtitle:"Daily",
+        icon:<FaBullseye/>
+    }
+];
+
 function Dashboard(){
     return(
         <div className="dashboard">
@@ -15,35 +42,21 @@ function Dashboard(){
            </div>
 
            <div className="cards">
-            <div className="card">
-                <FaTasks className="card-icon"/>
-                <h3>Tasks</h3>
-                <h2>5</h2>
-                <p>pending</p>
+            {dashboardData.map((item, index)=>(
+               <div className="card" key={item.title}>
+                 <div className="card-icon">
+                    {item.icon}
+                 </div>
+                 <h3>{item.title}</h3>
+                 <h2>{item.value}</h2>
+                 <p>{item.subtitle}</p>
             </div>
+            ))}
 
-            <div className="card">
-                <FaClock className="card-icon"/>
-                <h3>Study Hours</h3>
-                <h2>4.5</h2>
-                <p>Today</p>
-            </div>
-            <div className="card">
-                <FaChartLine className="card-icon"/>
-                <h3>Progress</h3>
-                <h2>65%</h2>
-                <p>Completed</p>
-            </div>
-            <div className="card">
-                <FaBullseye className="card-icon"/>
-                <h3>Goal</h3>
-                <h2>6</h2>
-                <p>Daily</p>
-            </div>
-            
            </div>
         </div>
-    );
+    
+);
 }
 
 export default Dashboard;
