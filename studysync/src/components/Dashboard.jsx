@@ -38,7 +38,7 @@ function Dashboard(){
         <div className="dashboard">
            <div className="header">
             <h1>Good Morning, Naveen</h1>
-            <p>Stay focused,Stay productive.</p>
+            <p>Stay focused, Stay productive.</p>
            </div>
 
            <div className="cards">

@@ -1,0 +1,39 @@
+.task-page{
+    flex: 1;
+    padding: 40px;
+    background: #ffffff;
+}
+
+.task-page h1{
+    font-size: 36px;
+    color: #1f2937;
+}
+
+.task-page p{
+    color: #6b7280;
+    margin-top: 8px;
+}
+
+.add-btn{
+    margin-top: 30px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.add-btn:hover{
+    background: #4338ca;
+}
+
+.empty-state{
+    margin-top: 50px;
+    padding: 50px;
+    text-align: center;
+    border: 2px dashed #d1d5db;
+    border-radius: 15px;
+    color: #6b7280;
+}

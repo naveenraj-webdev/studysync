@@ -14,7 +14,7 @@ import{
 
 
 
-function Sidebar(){
+function Sidebar({activePage,setActivePage}){
     return(
         <div className="sidebar">
             <div className="logo">
@@ -22,11 +22,13 @@ function Sidebar(){
                <h2>StudySync</h2>
             </div>
             <ul>
-                <li className="active">
+                <li className={activePage === "dashboard" ? "active" : ""} 
+                onClick={()=>setActivePage("dashboard")}>
                     <FaHome/>
                     Dashboard
                 </li>
-                <li>
+                <li className={activePage === "tasks" ? "active" : ""} 
+                onClick={()=>setActivePage("tasks")}>
                     <FaTasks/>
                     Tasks
                 </li>
