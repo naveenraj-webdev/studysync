@@ -37,3 +37,30 @@
     border-radius: 15px;
     color: #6b7280;
 }
+
+.task-input{
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.task-input input{
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.task-list{
+    margin-top: 30px;
+}
+
+.task-item{
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    font-size: 16px;
+}
