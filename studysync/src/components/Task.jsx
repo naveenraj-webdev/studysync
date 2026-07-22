@@ -1,5 +1,6 @@
 import "./Task.css";
 import { useState } from "react";
+import { FaTrash } from "react-icons/fa";
 
 function Task(){
 
@@ -8,8 +9,25 @@ function Task(){
 
     const addTask = () =>{
         if(newTask.trim() === "") return;
-        setTasks([...tasks, newTask]);
+        setTasks([
+            ...tasks,
+            {
+                text: newTask,
+                completed: false
+            }
+        ]);
         setNewTask("");
+    }
+
+    const toggleTask = (index) =>{
+        const updatedTasks = [...tasks];
+        updatedTasks[index].completed =! updatedTasks[index].completed;
+        setTasks(updatedTasks);
+    }
+
+    const deleteTask = (index)=>{
+        const updatedTasks = tasks.filter((_,i)=> i!==index);
+        setTasks(updatedTasks);
     }
 
     return(
@@ -38,11 +56,29 @@ function Task(){
                 <div className="task-list">
                     {tasks.map((task, index) =>(
                         <div className="task-item" key={index}>
-                            {task}
+                           
+                            <input type="checkbox" checked={task.completed}
+                            onChange={()=>toggleTask(index)}
+                            />
+                            
+                            <span
+                            style={{
+                                textDecoration: task.completed ? "line-through":"none"
+                            }}>
+                                {task.text}
+                            </span>
+                            
+                            <button className="delete-btn" onClick={()=>{deleteTask(index)}}>
+                                <FaTrash/>
+                            </button>
+
+
                         </div>
                     ))}
                 </div>
-            )}   
+            )} 
+
+            
             
            
         </div>
