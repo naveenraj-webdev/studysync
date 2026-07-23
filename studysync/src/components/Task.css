@@ -69,10 +69,20 @@
     gap: 15px;
 }
 
+.task-left{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .delete-btn{
     border: none;
     background: none;
     cursor: pointer;
     font-size: 18px;
     color: #ef4444;
+}
+
+.delete-btn:hover{
+    transform: scale(1.15);
 }

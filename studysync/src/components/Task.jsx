@@ -56,10 +56,13 @@ function Task(){
                 <div className="task-list">
                     {tasks.map((task, index) =>(
                         <div className="task-item" key={index}>
-                           
-                            <input type="checkbox" checked={task.completed}
+
+                           <div className="task-left">
+                             <input type="checkbox" checked={task.completed}
                             onChange={()=>toggleTask(index)}
                             />
+                           </div>
+                           
                             
                             <span
                             style={{
