@@ -1,10 +1,14 @@
 import "./Task.css";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { FaTrash } from "react-icons/fa";
 
 function Task(){
 
-    const[tasks, setTasks] = useState([]);
+    const[tasks, setTasks] = useState(()=>{
+        const savedTasks = localStorage.getItem("tasks");
+
+        return savedTasks ? JSON.parse(savedTasks) : [];
+    });
     const[newTask, setNewTask] = useState("");
 
     const addTask = () =>{
@@ -30,6 +34,10 @@ function Task(){
         setTasks(updatedTasks);
     }
 
+    useEffect(()=>{
+        localStorage.setItem("tasks",JSON.stringify(tasks));
+    },[tasks])
+
     return(
         <div className="task-page">
             <h1>Tasks</h1>
@@ -39,7 +47,12 @@ function Task(){
                 <input type="text" 
                 placeholder="Enter a task..."
                 value={newTask}
-                onChange={(e)=> setNewTask(e.target.value)}/>
+                onChange={(e)=> setNewTask(e.target.value)}
+                onKeyDown={(e)=>{
+                    if (e.key === "Enter"){
+                        addTask();
+                    }
+                }}/>
 
                 <button className="add-btn" onClick={addTask}>
                 + Add New Task
