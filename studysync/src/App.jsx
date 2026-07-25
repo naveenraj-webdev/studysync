@@ -2,6 +2,7 @@ import './App.css';
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
 import Task from "./components/Task";
+import Pomodoro from './components/Pomodoro';
 import { useState } from 'react';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
 
        {activePage === "dashboard" && <Dashboard/>}
        {activePage === "tasks" && <Task/>}
+       {activePage === "pomodoro" && <Pomodoro/>}
        
     </div>
   );

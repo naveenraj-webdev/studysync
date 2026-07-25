@@ -32,7 +32,8 @@ function Sidebar({activePage,setActivePage}){
                     <FaTasks/>
                     Tasks
                 </li>
-                <li>
+                <li className={activePage === "pomodoro" ? "active" : ""}
+                onClick={()=>setActivePage("pomodoro")}>
                     <FaClock/>
                     Pomodoro
                 </li>
