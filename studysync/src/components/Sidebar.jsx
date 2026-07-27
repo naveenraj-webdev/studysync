@@ -37,7 +37,8 @@ function Sidebar({activePage,setActivePage}){
                     <FaClock/>
                     Pomodoro
                 </li>
-                <li>
+                <li className={activePage === "notes" ? "active" : ""}
+                onClick={()=>setActivePage("notes")}>
                     <FaStickyNote/>
                     Notes
                 </li>
