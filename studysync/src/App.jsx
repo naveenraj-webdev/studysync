@@ -5,6 +5,7 @@ import Task from "./components/Task";
 import Pomodoro from './components/Pomodoro';
 import Notes from './components/Notes';
 import { useState } from 'react';
+import Habits from './components/Habits';
 
 function App() {
 
@@ -20,6 +21,7 @@ function App() {
        {activePage === "tasks" && <Task/>}
        {activePage === "pomodoro" && <Pomodoro/>}
        {activePage === "notes" && <Notes/>}
+       {activePage === "habits" && <Habits/>}
        
     </div>
   );

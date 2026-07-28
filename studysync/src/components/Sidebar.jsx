@@ -46,7 +46,8 @@ function Sidebar({activePage,setActivePage}){
                     <FaCalendarAlt/>
                     Calender
                 </li>
-                <li>
+                <li className={activePage === "habits" ? "active" : ""}
+                onClick={()=>setActivePage("habits")}>
                     <FaTasks/>
                     Habits
                 </li>
