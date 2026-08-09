@@ -6,6 +6,7 @@ import Pomodoro from './components/Pomodoro';
 import Notes from './components/Notes';
 import { useState } from 'react';
 import Habits from './components/Habits';
+import Calendar from './components/Calendar';
 
 function App() {
 
@@ -22,6 +23,7 @@ function App() {
        {activePage === "pomodoro" && <Pomodoro/>}
        {activePage === "notes" && <Notes/>}
        {activePage === "habits" && <Habits/>}
+       {activePage === "calendar" && <Calendar/>}
        
     </div>
   );

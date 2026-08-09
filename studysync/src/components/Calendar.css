@@ -1,0 +1,83 @@
+.calendar-page{
+    flex: 1;
+    padding: 60px;
+}
+.calendar-page h1{
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+.calendar-page p{
+    color: #6b7280;
+}
+.calendar-card{
+    margin-top: 40px;
+    max-width: 850px;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    padding: 25px;
+}
+.calendar-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.calendar-header button{
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.weekdays{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.calendar-grid{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+.calendar-day{
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.calendar-day:hover{
+    background: #2563eb;
+    color: white;
+}
+
+.empty{
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+.empty:hover{
+    background: transparent;
+}
+
+.calendar-day.today{
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+}
+
+.selected-date{
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f3f4f6;
+    font-weight: 600;
+}

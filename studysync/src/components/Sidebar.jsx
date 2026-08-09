@@ -42,7 +42,8 @@ function Sidebar({activePage,setActivePage}){
                     <FaStickyNote/>
                     Notes
                 </li>
-                <li>
+                <li className={activePage === "calendar" ? "active" : ""}
+                onClick={()=>setActivePage("calendar")}>
                     <FaCalendarAlt/>
                     Calender
                 </li>
