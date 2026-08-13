@@ -1,10 +1,26 @@
 import "./Calendar.css";
 import { useState } from "react";
+import { useEffect } from "react";
 
 function Calendar(){
     
     const [selectedDate, setSelectedDate] = useState(null);
     const [currentDate, setCurrentDate] = useState(new Date());
+    const[eventText, setEventText] = useState("");
+    const[events, setEvents] = useState(()=>{
+        const savedEvents = localStorage.getItem("studySyncEvents");
+
+        if(!savedEvents){
+            return [];
+        }
+
+        const parsedEvents = JSON.parse(savedEvents);
+        return parsedEvents.map((event)=>({
+            ...event,date: new Date(event.date)
+        }))
+      
+    });
+
     const months = [
         "January",
         "February",
@@ -21,6 +37,7 @@ function Calendar(){
         newDate.setMonth(currentDate.getMonth() + 1);
 
         setCurrentDate(newDate);
+        setSelectedDate(null);
     }
 
     const previousMonth = () =>{
@@ -29,6 +46,7 @@ function Calendar(){
         newDate.setMonth(currentDate.getMonth() - 1);
 
         setCurrentDate(newDate);
+        setSelectedDate(null);
     }
 
     const daysInMonth = new Date(currentDate.getFullYear(),currentDate.getMonth() + 1,0).getDate()
@@ -42,7 +60,28 @@ function Calendar(){
         {length: firstDay.getDay()}
     )                   
     const today = new Date();
-    return(
+
+    const addEvent = () =>{
+        if(eventText.trim() === "" || !selectedDate) return;
+
+        const newEvent = {
+            date : selectedDate,
+            text : eventText
+        };
+        setEvents([...events,newEvent]);
+        setEventText("");
+    }
+    const deleteEvent = (indexToDelete) =>{
+        setEvents(
+            events.filter((event, index)=> index !== indexToDelete)
+        )
+    }
+
+    useEffect(()=>{
+        localStorage.setItem("studySyncEvents", JSON.stringify(events));
+    },[events])
+  
+       return(
         <div className="calendar-page">
             <h1>Calendar</h1>
             <p>Plan your schedule and stay organized.</p>
@@ -72,7 +111,14 @@ function Calendar(){
 
                         </div>
                     ))}
+
+                    
                     {dates.map((day)=>{
+
+                        const calendarDate = new Date(currentDate.getFullYear(),currentDate.getMonth(),day);
+                        const hasEvent = events.some((event)=>{
+                              return event.date.getTime() === calendarDate.getTime();
+                        });
 
                         const isToday = day === today.getDate() && currentDate.getMonth() === today.getMonth() && currentDate.getFullYear()
                         === today.getFullYear();
@@ -80,6 +126,7 @@ function Calendar(){
                             <div className={`calendar-day ${isToday ? "today" : ""}`} 
                             key={day} onClick={()=>setSelectedDate(new Date(currentDate.getFullYear(),currentDate.getMonth(),day))}>
                                    {day}
+                                   {hasEvent && <span className="event-dot">.</span>}
                             </div>
                         );
                         <div className="calendar-day" key={day}>
@@ -91,7 +138,33 @@ function Calendar(){
                 {selectedDate && (
                     <div className="selected-date"> Selected Date: {" "} {selectedDate.getDate()}{" "} 
                     
-                {months[selectedDate.getMonth()]}{" "} {selectedDate.getFullYear()}    </div>
+                    {months[selectedDate.getMonth()]}{" "} {selectedDate.getFullYear()}  
+                    </div>
+                )}
+
+                {selectedDate && (
+                    <div className="event-form">
+                        <input type="text" placeholder="Enter an event..." 
+                        value={eventText} onChange={(e)=> setEventText(e.target.value)} />
+
+                        <button onClick={addEvent}> + Add Event</button>
+                    </div>
+                )}
+
+                {selectedDate && (
+                    <div className="event-list">
+                        {events.filter((event)=>
+                        event.date.getTime() === selectedDate.getTime()).map((event, index)=>(
+                            <div className="event-item" key={index}>
+                                {event.text}
+
+                                <button onClick={()=> deleteEvent(index)}> Delete </button>
+                                
+                            </div>
+
+                            
+                        ))}
+                    </div>
                 )}
             </div>
         </div>
