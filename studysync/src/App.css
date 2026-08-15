@@ -20,4 +20,13 @@ html,body,#root{
   background: #f7f8fc;
 }
 
+.app.dark{
+  background: #111827;
+  color: white;
+}
+
+.app.dark .settings-section, .app.dark .calendar-card, .app.dark .habit-item, .app.dark .event-item{
+  background: #1f2937;
+  color: white;
+}
 

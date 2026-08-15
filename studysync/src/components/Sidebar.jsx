@@ -56,7 +56,8 @@ function Sidebar({activePage,setActivePage}){
                     <FaChartLine/>
                     Progress
                 </li>
-                <li>
+                <li className={activePage === "settings" ? "active" : ""}
+                onClick={()=>setActivePage("settings")}>
                     <FaCog/>
                     Settings
                 </li>
