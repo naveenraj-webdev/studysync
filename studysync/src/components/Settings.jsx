@@ -2,7 +2,11 @@ import { useState } from "react";
 import "./Settings.css";
 
 
-function Settings({theme, setTheme,notifications, setNotifications}){
+function Settings({
+    theme, setTheme,
+    notifications, setNotifications,
+    userName,setUserName
+}){
     
     const[showConfirm, setShowConfirm] = useState(false);
     
@@ -12,6 +16,9 @@ function Settings({theme, setTheme,notifications, setNotifications}){
         localStorage.removeItem("notes");
         localStorage.removeItem("habits");
         localStorage.removeItem("studySyncEvents");
+        localStorage.removeItem("tasks");
+        localStorage.removeItem("StudySyncUserName");
+       
 
         window.location.reload();
     }
@@ -51,6 +58,18 @@ function Settings({theme, setTheme,notifications, setNotifications}){
                     <button className="clear-data-btn" onClick={()=>setShowConfirm(true)}>
                         Clear Data
                     </button>
+                </div>
+
+                <h2>Profile</h2>
+
+                <div className="settings-item">
+                    <div>
+                        <h3>Your Name</h3>
+                        <p>This name will appear on your dashboard</p>
+                    </div>
+
+                    <input type="text" value={userName} onChange={(e)=> setUserName(e.target.value)}
+                    placeholder="Enter your name"/>
                 </div>
 
                 {showConfirm && (

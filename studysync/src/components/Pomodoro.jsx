@@ -6,9 +6,18 @@ function Pomodoro(){
     const[timeLeft, setTimeLeft] = useState(25*60);
     const[isRunning, setIsRunning] = useState(false);
     const[mode, setMode] = useState("focus");
-    const[sessions, setSessions] = useState(0);
     const minutes = Math.floor(timeLeft / 60);
     const seconds = timeLeft % 60;
+
+    const[sessions, setSessions] = useState(()=>{
+        const savedSessions = localStorage.getItem("pomodoroSessions");
+
+        return savedSessions ? Number(savedSessions) : 0;
+    });
+
+    useEffect(()=>{
+        localStorage.setItem("pomodoroSessions",sessions);
+    },[sessions]);
 
     useEffect(()=>{
         let interval;

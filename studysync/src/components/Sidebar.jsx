@@ -14,7 +14,10 @@ import{
 
 
 
-function Sidebar({activePage,setActivePage}){
+function Sidebar({
+    activePage,setActivePage,
+    userName,setUserName
+}){
     return(
         <div className="sidebar">
             <div className="logo">
@@ -52,10 +55,7 @@ function Sidebar({activePage,setActivePage}){
                     <FaTasks/>
                     Habits
                 </li>
-                <li>
-                    <FaChartLine/>
-                    Progress
-                </li>
+                
                 <li className={activePage === "settings" ? "active" : ""}
                 onClick={()=>setActivePage("settings")}>
                     <FaCog/>
@@ -65,11 +65,11 @@ function Sidebar({activePage,setActivePage}){
 
             <div className="profile">
                 <div className="avatar">
-                    N
+                    {userName.charAt(0).toUpperCase()}
                 </div>
 
                 <div>
-                    <h4>Naveen Raj</h4>
+                    <h4>{userName}</h4>
                     <p>Keep Learning</p>
                 </div>
             </div>

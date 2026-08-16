@@ -22,6 +22,10 @@ function App() {
     return savedNotifications !== null ? JSON.parse(savedNotifications) : true;
   });
 
+  const[userName, setUserName] = useState(()=>{
+    return localStorage.getItem("StudySyncUserName") || "Student";
+  })
+
   useEffect(()=>{
     localStorage.setItem("StudySyncTheme", theme);
   },[theme])
@@ -29,14 +33,20 @@ function App() {
   useEffect(()=>{
     localStorage.setItem("StudysyncNotifications",JSON.stringify(notifications));
   },[notifications]);
+
+  useEffect(()=>{
+    localStorage.setItem("StudySyncUserName",userName);
+  },[userName]);
+
     return (   
     <div className={`app ${theme}`}>
        <Sidebar 
         activePage={activePage}
         setActivePage={setActivePage}
+        userName={userName} setUserName={setUserName}
        />
 
-       {activePage === "dashboard" && <Dashboard/>}
+       {activePage === "dashboard" && (<Dashboard userName={userName} setActivePage={setActivePage}/>)}
        {activePage === "tasks" && <Task/>}
        {activePage === "pomodoro" && <Pomodoro/>}
        {activePage === "notes" && <Notes/>}
@@ -44,7 +54,7 @@ function App() {
        {activePage === "calendar" && <Calendar/>}
        {activePage === "settings" && (<Settings
        theme = {theme} setTheme={setTheme}
-       notifications = {notifications} setNotifications={setNotifications}/>)}
+       notifications = {notifications} setNotifications={setNotifications} userName={userName} setUserName={setUserName}/>)}
        
     </div>
   );
