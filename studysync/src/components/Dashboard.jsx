@@ -14,12 +14,12 @@ function Dashboard({userName, setActivePage}){
     //==========
     
     const savedTasks = JSON.parse(
-        localStorage.getItem("tasks") || []
+        localStorage.getItem("tasks") || "[]"
     );
 
     const pendingTasks = savedTasks.filter((task)=> !task.completed).length;
 
-     const completedTasks = savedTasks.filter((task)=> task.completed).length;
+    const completedTasks = savedTasks.filter((task)=> task.completed).length;
 
     const progress = savedTasks.length > 0 ?
        Math.round((completedTasks / savedTasks.length) * 100) : 0;
@@ -36,7 +36,7 @@ function Dashboard({userName, setActivePage}){
     const studyHours = ((sessions*25)/ 60).toFixed(1);
 
     const savedEvents = JSON.parse(
-        localStorage.getItem("studySyncEvents")) || [];
+        localStorage.getItem("studySyncEvents")  || "[]" );
     
     const events = savedEvents.map((event)=>({
         ...event,date: new Date(event.date)
@@ -51,8 +51,8 @@ function Dashboard({userName, setActivePage}){
     //===========
 
     const savedHabits = JSON.parse(
-        localStorage.getItem("habits")
-    ) || [];
+        localStorage.getItem("habits") || "[]"
+    ) ;
 
     const completedHabits = savedHabits.filter((habit)=> habit.completed).length;
 
@@ -61,33 +61,6 @@ function Dashboard({userName, setActivePage}){
     //===========
     //Dashboard UI
     //===========
-
-    const dashboardData = [
-    {
-        title:"Tasks",
-        value: pendingTasks,
-        subtitle:"Pending",
-        icon:<FaTasks/>
-    },
-    {
-        title:"Study Hours",
-        value: studyHours,
-        subtitle:"Today",
-        icon:<FaClock/>
-    },
-    {
-        title:"Progress",
-        value: `${progress}%`,
-        subtitle:"Completed",
-        icon:<FaChartLine/>
-    },
-    {
-        title:"Goal",
-        value: completedHabits,
-        subtitle:"Daily",
-        icon:<FaBullseye/>
-    }
-];
    
     return(
         <div className="dashboard">
@@ -97,17 +70,45 @@ function Dashboard({userName, setActivePage}){
            </div>
 
            <div className="cards">
-            {dashboardData.map((item, index)=>(
-               <div className="card" key={item.title}>
-                 <div className="card-icon">
-                    {item.icon}
-                 </div>
-                 <h3>{item.title}</h3>
-                 <h2>{item.value}</h2>
-                 <p>{item.subtitle}</p>
-            </div>
-            ))}
+              <div className="card">
+                <div className="card-icon">
+                    <FaTasks/>
+                </div>
+                <h3>Tasks</h3>
+                <h2>{pendingTasks}</h2>
+                <p>Pending</p>
+              </div>
 
+              <div className="card">
+                <div className="card-icon">
+                    <FaClock/>
+                </div>
+                <h3>Study Hours</h3>
+                <h2>{((sessions * 25)/60).toFixed(1)}</h2>
+                <p>Today</p>
+              </div>
+
+              <div className="card">
+                <div className="card-icon">
+                    <FaChartLine/>
+                </div>
+                <h3>Progres</h3>
+                <h2>{progress}%</h2>
+                <p>Completed</p>
+              </div>
+
+              <div className="card">
+                <div className="card-icon">
+                    <FaBullseye/>
+                </div>
+                <h3>Goal</h3>
+                <h2>{completedHabits}</h2>
+                <p>Daily</p>
+              </div>
+           </div>
+
+        <div className="dashboard-main">
+            
             <div className="dashboard-progress">
                 <div className="progress-header">
                     <h2>Today's Progress</h2>
@@ -148,8 +149,12 @@ function Dashboard({userName, setActivePage}){
                 )}
 
             </div>
+
+        </div>
+
+        
             
-            </div>
+            
 
             <div className="quick-action">
                 <h2>Quick Actions</h2>
