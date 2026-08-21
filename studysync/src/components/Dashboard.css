@@ -159,3 +159,68 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
+/* responsive design*/
+/* Tablet*/
+@media(max-width: 900px){
+    .cards{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .header h1{
+        font-size: 32px;
+    }
+    .card h2{
+        font-size: 24px;
+    }
+    .card h3{
+        font-size: 18px;
+    }
+    .dashboard-main{
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+}
+
+/*Mobile*/
+@media(max-width: 600px){
+    .cards{
+        grid-template-columns: 1fr;
+    }
+    .header h1{
+        font-size: 26px;
+    }
+    .header p{
+        font-size: 15px;
+    }
+    .card h2{
+        font-size: 20px;
+    }
+    .card h3{
+        font-size: 16px;
+    }
+    .card p{
+        font-size: 14px;
+    }
+    .progress-header h2, .upcoming-events h2{
+        font-size: 20px;
+    }
+    .progress-header span{
+        font-size: 16px;
+    }
+    .dashboard-progress p, .upcoming-event p{
+        font-size: 14px;
+    }
+    .quick-action h2{
+        font-size: 20px;
+    }
+    .quick-action-btn button{
+        font-size: 14px;
+    }
+    .dashboard-main{
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .dashboard-progress, .upcoming-events{
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

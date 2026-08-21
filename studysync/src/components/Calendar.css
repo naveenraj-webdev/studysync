@@ -126,3 +126,108 @@
     font-size: 18px;
     font-weight: bold;
 }
+
+/*Tab*/
+@media (max-width: 900px) {
+
+.calendar-page {
+    padding: 40px;
+}
+
+.calendar-page h1 {
+    font-size: 36px;
+}
+
+.calendar-card {
+    margin-top: 30px;
+    max-width: 100%;
+    padding: 20px;
+}
+
+.calendar-day {
+    height: 60px;
+}
+}
+
+/*Mobile*/
+@media (max-width: 600px) {
+
+.calendar-page {
+    padding: 30px 25px;
+}
+
+.calendar-page h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.calendar-page p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.calendar-card {
+    margin-top: 30px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.calendar-header {
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    font-size: 18px;
+}
+
+.calendar-header button {
+    padding: 7px 10px;
+    font-size: 14px;
+}
+
+.weekdays {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.calendar-grid {
+    gap: 5px;
+}
+
+.calendar-day {
+    height: 42px;
+    font-size: 14px;
+    border-radius: 7px;
+}
+
+.selected-date {
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.event-form {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-form input {
+    width: 100%;
+    padding: 12px;
+}
+
+.event-form button {
+    width: 100%;
+    padding: 12px;
+}
+
+.event-item {
+    padding: 12px;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.event-item button {
+    flex-shrink: 0;
+}
+}

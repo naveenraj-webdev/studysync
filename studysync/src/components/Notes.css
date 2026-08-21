@@ -88,3 +88,88 @@
     cursor: pointer;
 }
 
+/*Tab*/
+@media (max-width: 900px) {
+
+.notes-page {
+    padding: 40px;
+}
+
+.notes-page h1 {
+    font-size: 36px;
+}
+
+.notes-list {
+    grid-template-columns: 1fr;
+}
+
+.note-form {
+    max-width: 100%;
+}
+}
+
+/*Mobile*/
+@media (max-width: 600px) {
+
+.notes-page {
+    padding: 30px 25px;
+}
+
+.notes-page h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.notes-page > p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.note-form {
+    margin-top: 30px;
+    gap: 12px;
+}
+
+.note-form input,
+.note-form textarea {
+    padding: 13px;
+    font-size: 15px;
+}
+
+.note-form textarea {
+    min-height: 130px;
+}
+
+.note-form button {
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+}
+
+.notes-list {
+    margin-top: 30px;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.note-card {
+    padding: 18px;
+}
+
+.note-card h3 {
+    font-size: 20px;
+}
+
+.note-card p {
+    font-size: 15px;
+    word-break: break-word;
+}
+
+.edit-note-btn,
+.delete-note-btn {
+    padding: 9px 14px;
+    margin-top: 12px;
+}
+}
+
+

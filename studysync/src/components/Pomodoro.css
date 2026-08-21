@@ -50,3 +50,87 @@
     margin-top: 25px;
     font-size: 18px;
 }
+
+/*Tab*/
+@media (max-width: 900px) {
+
+.pomodoro-page {
+    padding: 30px 25px;
+}
+
+.pomodoro-page h1 {
+    font-size: 32px;
+}
+
+.pomodoro-page > p {
+    font-size: 16px;
+}
+
+.timer-card {
+    margin-top: 35px;
+    max-width: 100%;
+    padding: 35px 20px;
+}
+
+.timer {
+    font-size: 60px;
+    margin: 25px 0;
+}
+
+.timer-buttons {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timer-buttons button {
+    padding: 12px 22px;
+    font-size: 15px;
+}
+
+.session-count {
+    margin-top: 20px;
+    font-size: 16px;
+}
+}
+
+/*Mobile*/
+@media (max-width: 600px) {
+
+.pomodoro-page {
+    padding: 30px 25px;
+}
+
+.pomodoro-page h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.pomodoro-page > p {
+    font-size: 16px;
+}
+
+.timer-card {
+    margin-top: 30px;
+    padding: 30px 15px;
+}
+
+.timer {
+    font-size: 58px;
+    margin: 20px 0;
+}
+
+.timer-buttons {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timer-buttons button {
+    padding: 12px 20px;
+    font-size: 15px;
+}
+
+.session-count {
+    margin-top: 18px;
+    font-size: 16px;
+}
+}

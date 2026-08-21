@@ -71,3 +71,79 @@
     font-weight: 600;
     color: #2563eb;
 }
+
+/*Tab*/
+
+@media(max-width: 900px){
+
+.habits-page {
+    padding: 40px;
+}
+
+.habits-page h1 {
+    font-size: 36px;
+}
+
+.habit-input {
+    max-width: 100%;
+}
+}
+
+
+/*Mobile */
+
+@media(max-width: 600px){
+
+.habits-page {
+    padding: 30px 20px;
+}
+
+.habits-page h1 {
+    font-size: 32px;
+}
+
+.habits-page > p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.habit-input {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.habit-input input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.habit-input button {
+    width: 100%;
+    padding: 14px;
+}
+
+.habit-list {
+    margin-top: 25px;
+}
+
+.habit-item {
+    padding: 15px;
+    gap: 12px;
+}
+
+.habit-item span {
+    font-size: 16px;
+    word-break: break-word;
+}
+
+.habit-progress {
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+.delete-btn {
+    font-size: 18px;
+}
+}

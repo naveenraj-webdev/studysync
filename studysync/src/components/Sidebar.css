@@ -1,7 +1,7 @@
 
 .sidebar{
   width: 260px;
-  height: 100vh;
+  height: auto;
   background: #ffffff;
   border-right: 1px solid #e5e7eb;
   display: flex;
@@ -9,6 +9,7 @@
   justify-content: space-between;
   padding: 25px;
 }
+
 
 .logo{
   display: flex;
@@ -72,4 +73,52 @@
   justify-content: center;
   font-weight: bold;
   font-size: 22px;
+}
+
+@media(max-width:1200px){
+  .sidebar{
+    width: 200px;
+  }
+}
+
+@media(max-width: 600px){
+  .sidebar{
+    width: 70px;
+    height: 100vh;
+    padding: 20px 10px;
+  }
+  .logo{
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+  .logo h2{
+    display: none;
+  }
+  .logo-icon{
+    font-size: 24px;
+  }
+  .sidebar ul{
+    padding: 0;
+  }
+  .sidebar li{
+    justify-content: center;
+    padding: 14px 10px;
+    gap: 0;
+    font-size: 0;
+  }
+  .sidebar li svg{
+    font-size: 20px;
+  }
+  .profile{
+    justify-content: center;
+    padding: 15px 0;
+  }
+  .profile > div:last-child{
+    display: none;
+  }
+  .avatar{
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
 }

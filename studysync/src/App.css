@@ -14,19 +14,101 @@ body{
   display: flex;
   min-height: 100vh;
 }
+
+.main-content{
+  margin-left: 260px;
+  flex: 1;
+  min-width: 0;
+}
 html,body,#root{
   height: 100%;
   margin: 0;
   background: #f7f8fc;
 }
 
+/****Dark Mode****/
 .app.dark{
   background: #111827;
   color: white;
 }
 
-.app.dark .settings-section, .app.dark .calendar-card, .app.dark .habit-item, .app.dark .event-item{
-  background: #1f2937;
+/*Main Pages*/
+.app.dark .notes-page,
+.app.dark .pomodoro-page,
+.app.dark .settings-page,
+.app.dark .habits-page,
+.app.dark .dashboard,
+.app.dark .calendar-page,
+.app.dark .task-page{
+  background: #111827;
   color: white;
 }
 
+/* Headings */
+.app.dark h1,
+.app.dark h2,
+.app.dark h3,
+.app.dark h4{
+  color: white;
+}
+
+.app.dark p{
+  color: #d1d5db;
+}
+
+.app.dark .dashboard-progress,
+.app.dark .upcoming-events,
+.app.dark .note-card,
+.app.dark .task-item,
+.app.dark .settings-section,
+.app.dark .habit-item,
+.app.dark .calendar-card,
+.app.dark .timer-card,
+.app.dark .progress-header,
+.app.dark .upcoming-event,
+.app.dark .card,
+.app.dark .event-item,
+.app.dark .selected-date{
+  background: #1f2937;
+  color: white;
+  border-color: #374151;
+}
+
+.app.dark input,
+.app.dark textarea,
+.app.dark select{
+  background: #1f2937;
+  color: white;
+  border-color: #4b5563;
+}
+
+.app.dark input::placeholder,
+.app.dark textarea::placeholder{
+  color: #9ca3af;
+}
+
+.sidebar{
+  background: #ffffff;
+}
+
+.app.dark .sidebar{
+  background: #111827;
+  border-right-color: #374151;
+}
+
+.app.dark .sidebar li{
+  color: #d1d5db;
+}
+
+.app.dark .sidebar li:hover{
+  background: #1f2937;
+}
+
+.app.dark .profile{
+  border-top-color: #374151;
+}
+
+.app.dark .profile h4,
+.app.dark .profile p{
+  color: white;
+}

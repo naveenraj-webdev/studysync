@@ -75,3 +75,91 @@
     outline: none;
     font-size: 15px;
 }
+
+/*Tab*/
+@media(max-width: 900px){
+
+.settings-page {
+    padding: 40px;
+}
+
+.settings-page h1 {
+    font-size: 36px;
+}
+
+.settings-section,
+.confirm-box {
+    max-width: 100%;
+}
+}
+
+/*Mobile*/
+@media(max-width: 600px){
+
+.settings-page {
+    padding: 30px 20px;
+}
+
+.settings-page h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.settings-page > p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.settings-section {
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.settings-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.settings-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+}
+
+.settings-item h3 {
+    font-size: 16px;
+}
+
+.settings-item p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.settings-item select,
+.settings-item input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.clear-data-btn {
+    width: 100%;
+    padding: 12px;
+}
+
+.confirm-box {
+    margin-top: 15px;
+    padding: 18px;
+}
+
+.confirm-btn {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.confirm-btn button {
+    width: 100%;
+    padding: 12px;
+}
+}

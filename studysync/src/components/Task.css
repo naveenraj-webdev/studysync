@@ -86,3 +86,63 @@
 .delete-btn:hover{
     transform: scale(1.15);
 }
+
+/* Tab */
+
+@media (max-width: 900px) {
+
+.task-page {
+    padding: 30px 25px;
+}
+
+.task-page h1 {
+    font-size: 30px;
+}
+
+.task-page p {
+    font-size: 16px;
+}
+
+.task-input {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-input input {
+    width: 100%;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 14px;
+}
+
+.task-list {
+    margin-top: 25px;
+}
+
+.task-item {
+    padding: 14px;
+    font-size: 15px;
+    gap: 10px;
+}
+
+.task-left {
+    gap: 10px;
+    min-width: 0;
+}
+
+.task-left span {
+    word-break: break-word;
+}
+
+.delete-btn {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.empty-state {
+    margin-top: 30px;
+    padding: 30px 20px;
+}
+}
