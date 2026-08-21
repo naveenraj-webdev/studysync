@@ -1,16 +1,33 @@
-# React + Vite
+# StudySync 📚
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+StudySync is a modern student productivity dashboard built with React.
 
-Currently, two official plugins are available:
+It brings everyday study and productivity tools together in one simple application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- 📊 **Dashboard** — View your overall productivity at a glance
+- ✅ **Tasks** — Create, complete, edit, and delete daily tasks
+- ⏱️ **Pomodoro Timer** — Focus using timed study sessions
+- 📝 **Notes** — Create, edit, and delete study notes
+- 📅 **Calendar** — Manage dates and add events
+- 🔄 **Habits** — Track your daily habits and progress
+- ⚙️ **Settings** — Customize your StudySync experience
+- 🌙 **Dark Mode** — Switch between light and dark themes
+- 📱 **Responsive Design** — Works across desktop and mobile screens
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies Used
 
-## Expanding the Oxlint configuration
+- React
+- JavaScript
+- CSS
+- Vite
+- React Icons
+- Local Storage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/naveenraj-webdev/studysync.git
